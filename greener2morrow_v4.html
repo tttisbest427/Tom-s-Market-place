@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Greener2Morrow — Hong Kong's Pre-loved Toy Marketplace</title>
+<meta name="description" content="Hong Kong's second-hand marketplace for toys, collectibles, diecast cars, trading cards, limited editions, DIY kits and more. Buy and sell with MTR meetup or SF Express delivery."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --bg:       #F6FAF4;
+  --bg-alt:   #EBF4E7;
+  --ink:      #111A0F;
+  --ink-soft: #263D20;
+  --muted:    #5A7A50;
+  --rule:     #C8DFC0;
+  --green:    #2E7D32;
+  --green-lt: #4CAF50;
+  --red:      #C8102E;
+  --accent:   #2E7D32;
+  --accent-ink: #ffffff;
+  --font-sans: "Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono: "Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --container: 1200px;
+  --gutter: 40px;
+}
+
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.5;letter-spacing:-0.005em;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+img,svg{display:block;max-width:100%;}
+::selection{background:var(--green);color:#fff;}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter);}
+
+/* ============ STATUS BAR ============ */
+.status{border-bottom:1px solid var(--rule);background:var(--bg);}
+.status-inner{display:flex;align-items:center;justify-content:space-between;padding:10px var(--gutter);max-width:var(--container);margin:0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:0.05em;color:var(--muted);}
+.status-left{display:flex;align-items:center;gap:14px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green-lt);box-shadow:0 0 0 0 rgba(76,175,80,0.7);animation:pulse 2.4s ease-out infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,175,80,0.55);}70%{box-shadow:0 0 0 8px rgba(76,175,80,0);}100%{box-shadow:0 0 0 0 rgba(76,175,80,0);}}
+.status-right{display:flex;gap:24px;}
+@media(max-width:720px){.status-right{display:none;}}
+
+/* ============ HK BANNER ============ */
+.hk-banner{background:var(--red);color:#fff;text-align:center;padding:9px var(--gutter);font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.06em;white-space:nowrap;overflow:hidden;}
+.hk-ticker{display:inline-flex;gap:40px;animation:marquee 36s linear infinite;white-space:nowrap;}
+.hk-ticker span{opacity:0.7;margin:0 6px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ============ NAV ============ */
+nav.primary{position:sticky;top:0;z-index:50;background:rgba(246,250,244,0.88);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px var(--gutter);max-width:var(--container);margin:0 auto;}
+.logo{font-weight:700;letter-spacing:-0.04em;font-size:19px;display:flex;align-items:center;gap:10px;color:var(--ink);}
+.logo-leaf{width:22px;height:22px;flex-shrink:0;}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.logo-text .l1{color:var(--green);font-size:13px;letter-spacing:-0.03em;}
+.logo-text .l2{color:var(--ink);font-size:13px;letter-spacing:-0.03em;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{font-size:13px;color:var(--ink-soft);transition:color .2s;}
+.nav-links a:hover{color:var(--green);}
+.nav-cta{padding:9px 18px;background:var(--green);color:#fff;border-radius:4px;font-size:13px;font-weight:500;transition:background .2s;}
+.nav-cta:hover{background:#1B5E20;}
+@media(max-width:720px){.nav-links a:not(.nav-cta){display:none;}}
+
+/* ============ HERO ============ */
+.hero{padding:88px 0 100px;position:relative;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:28px;opacity:0;transform:translateY(8px);animation:rise .7s .05s ease-out forwards;}
+.eyebrow .bar{width:28px;height:1px;background:var(--green);}
+h1.headline{font-size:clamp(40px,7vw,96px);line-height:0.93;letter-spacing:-0.045em;font-weight:600;margin:0 0 28px;opacity:0;transform:translateY(16px);animation:rise .9s .15s ease-out forwards;}
+h1.headline .accent{color:var(--green);font-style:italic;font-weight:500;}
+.lede{max-width:52ch;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:var(--ink-soft);margin:0 0 12px;opacity:0;transform:translateY(8px);animation:rise .8s .3s ease-out forwards;}
+.lede-chi{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:32px;opacity:0;transform:translateY(8px);animation:rise .8s .4s ease-out forwards;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(8px);animation:rise .8s .5s ease-out forwards;}
+.btn-primary{background:var(--green);color:#fff;border:none;padding:13px 28px;border-radius:4px;font-size:14px;font-weight:500;transition:background .2s;}
+.btn-primary:hover{background:#1B5E20;}
+.btn-ghost{background:transparent;color:var(--green);border:1.5px solid var(--green);padding:12px 26px;border-radius:4px;font-size:14px;font-weight:500;transition:all .2s;}
+.btn-ghost:hover{background:var(--green);color:#fff;}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+/* Skyline */
+.skyline-wrap{background:var(--bg-alt);border:1px solid var(--rule);border-radius:8px;overflow:hidden;height:300px;display:flex;align-items:flex-end;}
+.skyline-wrap svg{width:100%;height:100%;}
+
+/* Ticker */
+.ticker-wrap{margin-top:80px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;background:var(--bg);}
+.ticker{display:flex;gap:56px;padding:16px 0;white-space:nowrap;animation:marquee 42s linear infinite;font-family:var(--font-mono);font-size:12px;letter-spacing:0.05em;color:var(--ink-soft);}
+.ticker .sep{color:var(--green);}
+
+/* ============ STATS BAR ============ */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:64px 0;}
+.stat{background:var(--bg);padding:28px 20px;text-align:center;}
+.stat-num{font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--green);display:block;letter-spacing:-0.02em;}
+.stat-label{font-size:11px;color:var(--muted);margin-top:6px;font-family:var(--font-mono);letter-spacing:0.04em;text-transform:uppercase;}
+
+/* ============ SECTIONS ============ */
+.section{padding:100px 0;border-top:1px solid var(--rule);}
+.section-header{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:end;margin-bottom:64px;}
+@media(max-width:880px){.section-header{grid-template-columns:1fr;gap:20px;}}
+.section-index{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;}
+.section-index .num{color:var(--red);margin-right:8px;}
+.section-title{font-size:clamp(28px,4vw,52px);line-height:1.0;letter-spacing:-0.03em;font-weight:500;margin:0;max-width:22ch;}
+.section-title em{font-style:italic;color:var(--muted);font-weight:400;}
+
+/* ============ CATEGORY GRID ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.cat{background:var(--bg);padding:36px 28px 32px;min-height:300px;display:flex;flex-direction:column;position:relative;cursor:pointer;transition:background .25s;}
+.cat:hover{background:#fff;}
+.cat-1{grid-column:span 3;}.cat-2{grid-column:span 3;}.cat-3{grid-column:span 2;}.cat-4{grid-column:span 2;}.cat-5{grid-column:span 2;}
+@media(max-width:880px){.cat-grid{grid-template-columns:1fr;}.cat{grid-column:span 1 !important;min-height:200px;}}
+.cat-num{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.06em;}
+.cat-name{font-size:clamp(24px,3vw,38px);line-height:1.0;letter-spacing:-0.025em;font-weight:500;margin:20px 0 12px;}
+.cat-desc{font-size:13px;color:var(--muted);line-height:1.55;max-width:34ch;margin-bottom:24px;}
+.cat-fields{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;}
+.field{font-family:var(--font-mono);font-size:10px;padding:4px 8px;border:1px solid var(--rule);border-radius:3px;color:var(--ink-soft);background:var(--bg-alt);letter-spacing:0.02em;}
+.cat-meta{position:absolute;top:28px;right:28px;font-family:var(--font-mono);font-size:11px;color:var(--muted);}
+.cat-meta b{color:var(--green);font-weight:500;}
+.cat-arrow{position:absolute;bottom:28px;right:28px;width:28px;height:28px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .2s,color .2s,transform .25s;}
+.cat:hover .cat-arrow{background:var(--ink);color:#fff;transform:translate(2px,-2px);}
+
+/* ============ WHY GRID ============ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);}
+@media(max-width:880px){.why-grid{grid-template-columns:1fr;}}
+.why{padding:44px 32px 52px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;}
+.why:last-child{border-right:0;}
+@media(max-width:880px){.why{border-right:0;}}
+.why-num{font-family:var(--font-mono);font-size:11px;color:var(--red);letter-spacing:0.08em;margin-bottom:24px;}
+.why h3{font-size:22px;line-height:1.15;letter-spacing:-0.02em;font-weight:500;margin:0 0 14px;}
+.why p{color:var(--muted);font-size:14px;line-height:1.65;margin:0;}
+.compare{margin-top:24px;font-family:var(--font-mono);font-size:11px;display:flex;gap:8px;flex-wrap:wrap;}
+.compare s{color:var(--muted);text-decoration-color:var(--rule);}
+.compare .arrow{color:var(--green);}
+.compare b{color:var(--ink);font-weight:500;}
+
+/* ============ HOW IT WORKS ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+@media(max-width:880px){.steps{grid-template-columns:1fr;}}
+.step{display:flex;flex-direction:column;gap:16px;}
+.step-num{font-family:var(--font-mono);font-size:13px;color:var(--ink);border-top:1px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;}
+.step-num .label{color:var(--muted);letter-spacing:0.06em;}
+.step h3{font-size:24px;line-height:1.1;letter-spacing:-0.02em;font-weight:500;margin:0;}
+.step p{color:var(--muted);font-size:14px;line-height:1.65;margin:0;}
+.step-visual{height:150px;border:1px solid var(--rule);border-radius:6px;background:var(--bg-alt);overflow:hidden;}
+.step-visual svg{width:100%;height:100%;}
+
+/* ============ MTR SECTION ============ */
+.mtr-wrap{padding:100px 0;border-top:1px solid var(--rule);}
+.mtr-demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:48px;}
+@media(max-width:880px){.mtr-demo{grid-template-columns:1fr;}}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:24px;}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--bg-alt);}
+.panel-badge{font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px;}
+.badge-seller{background:var(--bg-alt);color:#1B5E20;border:1px solid var(--rule);}
+.badge-buyer{background:#FFF0F2;color:var(--red);border:1px solid #F4A0AA;}
+.panel-title{font-size:13px;font-weight:500;color:var(--ink);}
+.form-label{font-family:var(--font-mono);font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;display:block;margin-top:16px;}
+.form-label:first-of-type{margin-top:0;}
+
+/* MTR line pills */
+.line-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.line-pill{border-radius:5px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;border:2px solid transparent;transition:all .15s;}
+.line-pill:hover{opacity:0.88;}
+.line-pill.selected{border-color:var(--ink) !important;box-shadow:0 0 0 2px rgba(17,26,15,0.1);}
+.line-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.line-name{font-size:10px;font-weight:500;color:var(--ink);line-height:1.3;font-family:var(--font-mono);}
+.line-name small{font-weight:400;color:var(--muted);}
+
+/* Station list */
+.station-list{max-height:200px;overflow-y:auto;border:1px solid var(--rule);border-radius:5px;}
+.station-list::-webkit-scrollbar{width:3px;}
+.station-list::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px;}
+.station-row{padding:9px 12px;font-size:12px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bg-alt);transition:background .1s;}
+.station-row:last-child{border-bottom:none;}
+.station-row:hover{background:var(--bg-alt);}
+.station-row.row-added{background:#E6F4E0;}
+.station-row.row-selected{background:var(--bg-alt);font-weight:600;}
+.s-chi{font-size:10px;color:var(--muted);margin-left:5px;font-family:var(--font-mono);}
+.s-line-tag{font-size:9px;border-radius:2px;padding:1px 5px;margin-left:6px;font-weight:500;color:#fff;font-family:var(--font-mono);}
+
+/* Seller chips */
+.sel-summary{background:var(--bg-alt);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;min-height:38px;margin-top:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.sel-chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:500;color:var(--ink);font-family:var(--font-mono);}
+.sel-chip .rm{cursor:pointer;color:var(--red);font-size:14px;line-height:1;margin-left:2px;}
+
+/* Buyer */
+.buyer-sel-box{background:var(--bg-alt);border:1px solid var(--rule);border-radius:5px;padding:10px 14px;font-size:12px;margin-top:8px;display:none;font-family:var(--font-mono);}
+
+/* Chat fallback */
+.chat-fallback{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin-top:12px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:#fff;transition:border-color .15s;}
+.chat-fallback:hover,.chat-fallback.open{border-color:var(--red);background:#FFF8F9;}
+.cf-title{font-size:12px;font-weight:500;color:var(--ink);}
+.cf-sub{font-size:11px;color:var(--muted);margin-top:2px;font-family:var(--font-mono);}
+.chat-msg{background:#FFF0F2;border:1px solid #F4A0AA;border-radius:5px;padding:10px 14px;margin-top:8px;font-size:11px;color:var(--red);line-height:1.65;display:none;font-family:var(--font-mono);}
+.chat-msg.show{display:block;}
+
+/* Delivery */
+.delivery-block{border:1px solid #E8C87A;border-radius:6px;padding:14px 16px;margin-top:16px;background:#FDFBF0;transition:all .2s;}
+.delivery-block.on{border-color:var(--red);background:#FFF5F5;}
+.del-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.del-title{font-size:12px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:7px;font-family:var(--font-mono);}
+.tog-sw{width:36px;height:20px;background:var(--rule);border-radius:10px;position:relative;transition:background .2s;flex-shrink:0;}
+.tog-sw.on{background:var(--red);}
+.tog-knob{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,0.18);}
+.tog-sw.on .tog-knob{left:18px;}
+.del-body{display:none;margin-top:14px;}
+.del-body.show{display:block;}
+.price-table{width:100%;border-collapse:collapse;margin-top:4px;}
+.price-table th{font-family:var(--font-mono);font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);padding:0 0 6px;text-align:left;}
+.price-table th:last-child{text-align:right;}
+.price-table td{font-size:11px;font-family:var(--font-mono);color:var(--ink-soft);padding:7px 0;border-bottom:1px solid #F0E8D0;vertical-align:middle;}
+.price-table td:last-child{text-align:right;font-weight:500;color:var(--red);}
+.price-table tr:last-child td{border-bottom:none;}
+.price-note{font-size:10px;font-family:var(--font-mono);color:var(--muted);margin-top:10px;line-height:1.6;}
+
+/* Confirm bar */
+.confirm-bar{background:var(--green);color:#fff;border-radius:5px;padding:13px 16px;display:none;align-items:center;justify-content:space-between;margin-top:14px;}
+.confirm-bar.show{display:flex;}
+.conf-text{font-size:12px;font-weight:500;font-family:var(--font-mono);}
+.conf-sub{font-size:10px;opacity:0.7;margin-top:2px;font-family:var(--font-mono);}
+.conf-btn{background:#fff;color:var(--green);border:none;padding:7px 14px;border-radius:3px;font-size:11px;font-weight:500;cursor:pointer;font-family:var(--font-mono);}
+
+/* MTR safety note */
+.mtr-note{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin-top:20px;}
+.mtr-note-body{font-size:12px;color:var(--muted);line-height:1.7;}
+.mtr-note-body strong{color:var(--ink);}
+
+/* ============ MISSION ============ */
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media(max-width:880px){.mission-grid{grid-template-columns:1fr;}}
+.mission h3{font-size:clamp(26px,3.5vw,44px);line-height:1.05;letter-spacing:-0.03em;font-weight:500;margin:0 0 20px;}
+.mission p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:24px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{font-family:var(--font-mono);font-size:10px;letter-spacing:0.04em;padding:5px 12px;border:1px solid var(--rule);border-radius:3px;color:var(--ink-soft);background:var(--bg-alt);}
+.pill-red{font-family:var(--font-mono);font-size:10px;letter-spacing:0.04em;padding:5px 12px;border:1px solid #F4A0AA;border-radius:3px;color:var(--red);background:#FFF0F2;}
+.impact-box{background:var(--bg-alt);border:1px solid var(--rule);border-radius:8px;padding:28px;}
+.impact-box .ib-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.impact-row{margin-bottom:16px;}
+.impact-row:last-child{margin-bottom:0;}
+.impact-row-head{display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-mono);color:var(--muted);margin-bottom:6px;}
+.impact-row-head span:last-child{color:var(--green);font-weight:500;}
+.bar-track{background:#fff;border-radius:2px;height:4px;}
+.bar-fill{height:4px;border-radius:2px;background:var(--green);}
+.bar-fill.red{background:var(--red);}
+
+/* ============ TESTIMONIALS ============ */
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+@media(max-width:720px){.testi-grid{grid-template-columns:1fr;}}
+.testi{background:var(--bg);padding:36px 32px;}
+.testi-text{font-size:16px;line-height:1.65;letter-spacing:-0.01em;color:var(--ink-soft);margin-bottom:20px;font-style:italic;}
+.testi-author{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.04em;}
+
+/* ============ FAQ ============ */
+.faq details{border-bottom:1px solid var(--rule);padding:26px 0;cursor:pointer;}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:clamp(17px,2vw,22px);letter-spacing:-0.02em;font-weight:500;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";font-family:var(--font-mono);font-size:22px;color:var(--green);transition:transform .25s;}
+.faq details[open] summary::after{transform:rotate(45deg);}
+.faq p{margin:16px 0 0;max-width:68ch;color:var(--muted);font-size:14px;line-height:1.7;}
+
+/* ============ CTA ============ */
+.cta-section{padding:120px 0;background:var(--ink);color:#fff;border-top:1px solid var(--ink);}
+.cta-section h2{font-size:clamp(36px,6vw,84px);line-height:0.95;letter-spacing:-0.04em;font-weight:500;margin:0 0 28px;max-width:16ch;}
+.cta-section h2 em{font-style:italic;font-weight:400;color:var(--green-lt);}
+.cta-section .lede{color:rgba(255,255,255,0.6);font-size:clamp(15px,1.4vw,18px);margin-bottom:36px;}
+.form-row{display:flex;align-items:stretch;max-width:480px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;overflow:hidden;background:transparent;transition:border-color .2s,box-shadow .2s;}
+.form-row:focus-within{box-shadow:0 0 0 3px rgba(76,175,80,0.25);border-color:var(--green-lt);}
+.form-row input{flex:1;min-width:0;padding:14px 18px;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#fff;}
+.form-row input::placeholder{color:rgba(255,255,255,0.35);}
+.form-row button{padding:0 24px;background:var(--green);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;transition:background .2s;}
+.form-row button:hover{background:var(--green-lt);}
+.form-success{display:none;margin-top:14px;padding:14px 18px;border:1px solid var(--green-lt);border-radius:4px;color:#fff;font-size:13px;background:rgba(76,175,80,0.12);}
+.form-success.visible{display:block;}
+.form-meta{margin-top:12px;font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.4);display:flex;gap:14px;}
+
+/* ============ LISTINGS SECTION ============ */
+.ls-wrap{padding:100px 0;border-top:1px solid var(--rule);}
+.ls-subhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px;}
+.ls-count{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.06em;}
+.ls-count b{font-size:22px;font-weight:600;color:var(--ink);font-family:var(--font-sans);letter-spacing:-0.03em;display:block;}
+.btn-add-listing{background:var(--green);color:#fff;border:none;padding:11px 22px;border-radius:4px;font:600 13px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;gap:7px;}
+.btn-add-listing:hover{background:#1B5E20;}
+
+/* Filters */
+.ls-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:28px;}
+.ls-filter-chip{font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;padding:6px 14px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink-soft);cursor:pointer;transition:all .15s;text-transform:uppercase;}
+.ls-filter-chip:hover{border-color:var(--green);color:var(--green);}
+.ls-filter-chip.ls-active{background:var(--green);color:#fff;border-color:var(--green);}
+.ls-sep{width:1px;height:18px;background:var(--rule);}
+.ls-search-wrap{position:relative;flex:1;min-width:180px;max-width:280px;}
+.ls-search-wrap input{width:100%;border:1px solid var(--rule);border-radius:4px;padding:7px 12px 7px 30px;font:13px/1 var(--font-sans);background:var(--bg);color:var(--ink);outline:none;}
+.ls-search-wrap input:focus{border-color:var(--green);}
+.ls-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none;}
+.ls-sort{font:10px/1 var(--font-mono);letter-spacing:0.06em;border:1px solid var(--rule);border-radius:3px;padding:7px 10px;background:var(--bg);color:var(--ink-soft);cursor:pointer;text-transform:uppercase;outline:none;margin-left:auto;}
+
+/* Grid */
+.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.ls-card{background:var(--bg);display:flex;flex-direction:column;cursor:pointer;transition:background .2s;position:relative;}
+.ls-card:hover{background:#fff;}
+.ls-card-img{height:190px;overflow:hidden;position:relative;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;}
+.ls-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.ls-no-img{font-size:44px;opacity:0.45;}
+.ls-cat-badge{position:absolute;top:10px;left:10px;font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:2px;color:#fff;font-weight:500;}
+.ls-cond-badge{position:absolute;top:10px;right:10px;font-family:var(--font-mono);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border-radius:2px;background:rgba(255,255,255,0.93);color:var(--ink);border:1px solid var(--rule);}
+.ls-card-body{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column;gap:5px;}
+.ls-card-title{font-size:14px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);}
+.ls-card-desc{font-size:12px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ls-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid var(--bg-alt);}
+.ls-price{font-family:var(--font-mono);font-size:16px;font-weight:500;letter-spacing:-0.02em;color:var(--green);}
+.ls-meetup{font-family:var(--font-mono);font-size:9px;letter-spacing:0.04em;color:var(--muted);text-transform:uppercase;}
+.ls-seller{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:0.04em;}
+.ls-dot{width:6px;height:6px;border-radius:50%;background:var(--green-lt);}
+
+/* Empty */
+.ls-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 20px;text-align:center;background:var(--bg);}
+.ls-empty-icon{font-size:48px;margin-bottom:14px;opacity:0.4;}
+.ls-empty-title{font-size:18px;font-weight:500;letter-spacing:-0.02em;margin-bottom:8px;}
+.ls-empty-sub{font-size:13px;color:var(--muted);margin-bottom:22px;}
+.ls-empty-btn{background:var(--green);color:#fff;border:none;padding:10px 22px;border-radius:4px;font:500 13px/1 var(--font-sans);cursor:pointer;}
+
+/* Modals */
+.ls-overlay{position:fixed;inset:0;background:rgba(17,26,15,0.55);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.ls-overlay.open{display:flex;}
+.ls-modal{background:#fff;border-radius:10px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,0.2);}
+.ls-modal::-webkit-scrollbar{width:4px;}
+.ls-modal::-webkit-scrollbar-thumb{background:var(--rule);}
+.ls-mhead{display:flex;align-items:center;justify-content:space-between;padding:22px 26px 0;}
+.ls-mhead h2{font-size:20px;font-weight:600;letter-spacing:-0.03em;margin:0;}
+.ls-mclose{background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer;line-height:1;padding:4px;}
+.ls-mclose:hover{color:var(--ink);}
+.ls-mbody{padding:18px 26px 26px;display:flex;flex-direction:column;gap:16px;}
+.ls-mfoot{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 26px;border-top:1px solid var(--rule);}
+
+/* Form */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;}
+.fg label em{color:var(--red);font-style:normal;}
+.fi,.fs,.ft{border:1px solid var(--rule);border-radius:4px;padding:9px 12px;font:14px/1.4 var(--font-sans);color:var(--ink);background:var(--bg);outline:none;width:100%;transition:border-color .15s;}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--green);background:#fff;}
+.ft{resize:vertical;min-height:76px;}
+.fs{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A7A50' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+
+/* Image upload in form */
+.ls-img-upload{border:2px dashed var(--rule);border-radius:6px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden;}
+.ls-img-upload:hover{border-color:var(--green);background:var(--bg-alt);}
+.ls-img-upload.has-img{border-style:solid;border-color:var(--green);}
+.ls-img-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.ls-img-prev{width:100%;height:150px;object-fit:cover;border-radius:3px;display:none;}
+.ls-img-prev.show{display:block;}
+
+/* MTR mini in form */
+.mtr-mini2{border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.mtr-mini2-head{padding:8px 12px;background:var(--bg-alt);font-family:var(--font-mono);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);}
+.mtr-mini2-lines{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule);}
+.mtr-mini2-line{padding:4px 9px;border-radius:3px;font-family:var(--font-mono);font-size:9px;letter-spacing:0.04em;cursor:pointer;border:2px solid transparent;transition:all .15s;color:var(--ink);font-weight:500;}
+.mtr-mini2-line.sel2{border-color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink);}
+.mtr-mini2-stations{padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px;min-height:34px;}
+.mtr-chip2{padding:3px 8px;border:1px solid var(--rule);border-radius:20px;font-family:var(--font-mono);font-size:9px;cursor:pointer;transition:all .15s;color:var(--ink-soft);}
+.mtr-chip2:hover{border-color:var(--green);}
+.mtr-chip2.picked2{background:var(--green);color:#fff;border-color:var(--green);}
+.mtr-sel-display2{padding:7px 12px;background:var(--bg-alt);font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:0.04em;border-top:1px solid var(--rule);min-height:32px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.mtr-sel-chip2{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:2px 7px;display:flex;align-items:center;gap:3px;font-size:9px;}
+.mtr-sel-chip2 .x2{cursor:pointer;color:var(--red);margin-left:2px;}
+
+/* Delivery opt */
+.del-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;}
+.del-opt input[type=checkbox]{accent-color:var(--green);width:14px;height:14px;cursor:pointer;}
+.del-opt-lbl{font-size:13px;color:var(--ink-soft);}
+.del-opt-sub{font-family:var(--font-mono);font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:0.04em;}
+
+/* Buttons */
+.btn-cancel2{background:none;border:1px solid var(--rule);color:var(--ink-soft);padding:9px 18px;border-radius:4px;font:500 13px/1 var(--font-sans);cursor:pointer;}
+.btn-cancel2:hover{border-color:var(--ink);}
+.btn-submit2{background:var(--green);color:#fff;border:none;padding:9px 22px;border-radius:4px;font:600 13px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;gap:7px;}
+.btn-submit2:hover{background:#1B5E20;}
+
+/* Detail modal */
+.det-img{width:100%;height:240px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:60px;overflow:hidden;}
+.det-img img{width:100%;height:100%;object-fit:cover;}
+.det-body{padding:22px 26px 28px;display:flex;flex-direction:column;gap:12px;}
+.det-cat{font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:2px;display:inline-block;color:#fff;margin-bottom:2px;}
+.det-title{font-size:24px;font-weight:600;letter-spacing:-0.03em;margin:0;}
+.det-price{font-family:var(--font-mono);font-size:26px;font-weight:500;color:var(--green);letter-spacing:-0.02em;}
+.det-desc{font-size:14px;color:var(--ink-soft);line-height:1.7;}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.det-field{background:var(--bg-alt);border-radius:4px;padding:9px 13px;}
+.det-field-lbl{font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.det-field-val{font-size:13px;font-weight:500;color:var(--ink);}
+.det-mtr{background:var(--bg-alt);border-radius:4px;padding:10px 13px;}
+.det-mtr-lbl{font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.det-mtr-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.det-mtr-chip{padding:3px 9px;border-radius:20px;font-family:var(--font-mono);font-size:9px;color:#fff;font-weight:500;}
+.det-actions{display:flex;gap:10px;margin-top:4px;}
+.btn-contact2{flex:1;background:var(--green);color:#fff;border:none;padding:11px 18px;border-radius:4px;font:600 13px/1 var(--font-sans);cursor:pointer;}
+.btn-del2{background:none;border:1px solid #F4A0AA;color:var(--red);padding:11px 14px;border-radius:4px;font:500 13px/1 var(--font-sans);cursor:pointer;}
+.btn-del2:hover{background:#FFF0F2;}
+
+/* Toast (listings) */
+.ls-toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:6px;font-size:13px;font-weight:500;z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;}
+.ls-toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ============ FOOTER ============ */
+footer.site{background:var(--ink);color:rgba(255,255,255,0.5);padding:36px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;border-top:1px solid rgba(255,255,255,0.08);}
+.foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;max-width:var(--container);margin:0 auto;padding:0 var(--gutter);}
+.foot-inner a:hover{color:var(--green-lt);}
+.foot-links{display:flex;gap:28px;}
+</style>
+</head>
+<body>
+
+<!-- STATUS BAR -->
+<div class="status">
+  <div class="status-inner">
+    <div class="status-left">
+      <span class="dot" aria-hidden="true"></span>
+      <span>STATUS — IN DEVELOPMENT · 開發中</span>
+    </div>
+    <div class="status-right">
+      <span>HONG KONG 香港</span>
+      <span>VERSION 0.1 / PRE-LAUNCH</span>
+    </div>
+  </div>
+</div>
+
+<!-- HK BANNER -->
+<div class="hk-banner" aria-hidden="true">
+  <div class="hk-ticker">
+    <span>GREENER2MORROW — HONG KONG ONLY</span><span>·</span>
+    <span>全港18區都送</span><span>·</span>
+    <span>MTR MEETUP AVAILABLE 地鐵交收</span><span>·</span>
+    <span>SF EXPRESS DELIVERY 順豐送貨</span><span>·</span>
+    <span>廣東話客服支援</span><span>·</span>
+    <span>ENGLISH CUSTOMER SERVICE</span><span>·</span>
+    <!-- duplicate for loop -->
+    <span>GREENER2MORROW — HONG KONG ONLY</span><span>·</span>
+    <span>全港18區都送</span><span>·</span>
+    <span>MTR MEETUP AVAILABLE 地鐵交收</span><span>·</span>
+    <span>SF EXPRESS DELIVERY 順豐送貨</span><span>·</span>
+    <span>廣東話客服支援</span><span>·</span>
+    <span>ENGLISH CUSTOMER SERVICE</span><span>·</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="primary">
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <svg class="logo-leaf" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="16" fill="#DFF0D8"/>
+        <path d="M18 8 C18 8,10 13,10 20 C10 25.5 13.5 28 18 28 C22.5 28 26 25.5 26 20 C26 13 18 8 18 8Z" fill="#2E7D32"/>
+        <path d="M18 28 L18 19" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M18 21.5 C18 21.5,21.5 18.5,25 19.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <path d="M18 24 C18 24,14.5 21,11 22" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-text"><span class="l1">greener</span><span class="l2">2morrow</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#categories">Categories</a>
+      <a href="#how">How it works</a>
+      <a href="#mtr">MTR meetup</a>
+      <a href="#mission">Mission</a>
+      <a href="#faq">FAQ</a>
+      <a href="#listings">Listings 市場</a>
+      <a class="nav-cta" href="#waitlist">Join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="bar"></span><span>[HK] — Pre-loved toy marketplace · 二手玩具市場</span></div>
+        <h1 class="headline">Give toys a <span class="accent">greener</span> tomorrow.</h1>
+        <p class="lede">Hong Kong's marketplace for second-hand toys, collectibles, diecast cars, trading cards, limited editions, and DIY kits.</p>
+        <p class="lede-chi">香港獨家二手玩具平台 — 全港18區都送，地鐵交收，環保包裝。</p>
+        <div class="hero-btns">
+          <button class="btn-primary">Browse listings 立即瀏覽</button>
+          <button class="btn-ghost">List a toy free 免費刊登</button>
+        </div>
+      </div>
+      <div class="skyline-wrap">
+        <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+          <rect width="480" height="300" fill="#EBF4E7"/>
+          <rect x="0" y="195" width="480" height="105" fill="#C8DFC0"/>
+          <!-- buildings -->
+          <rect x="8" y="125" width="30" height="175" fill="#2E7D32"/><rect x="20" y="112" width="5" height="15" fill="#4CAF50"/>
+          <rect x="48" y="105" width="34" height="195" fill="#388E3C"/><rect x="62" y="92" width="5" height="14" fill="#66BB6A"/>
+          <rect x="92" y="138" width="26" height="162" fill="#1B5E20"/>
+          <rect x="128" y="92" width="38" height="208" fill="#2E7D32"/><rect x="144" y="78" width="7" height="15" fill="#C8102E"/>
+          <rect x="176" y="115" width="30" height="185" fill="#388E3C"/>
+          <rect x="216" y="78" width="44" height="222" fill="#1B5E20"/><rect x="234" y="63" width="7" height="16" fill="#C8102E"/>
+          <rect x="270" y="118" width="32" height="182" fill="#2E7D32"/>
+          <rect x="314" y="96" width="36" height="204" fill="#388E3C"/><rect x="327" y="82" width="6" height="15" fill="#4CAF50"/>
+          <rect x="360" y="128" width="28" height="172" fill="#3B8C3F"/>
+          <rect x="398" y="108" width="30" height="192" fill="#2E7D32"/>
+          <rect x="440" y="135" width="40" height="165" fill="#1B5E20"/>
+          <!-- clouds -->
+          <ellipse cx="90" cy="52" rx="28" ry="16" fill="#C8E6C9"/><ellipse cx="65" cy="58" rx="18" ry="11" fill="#C8E6C9"/>
+          <ellipse cx="360" cy="44" rx="26" ry="14" fill="#C8E6C9"/><ellipse cx="338" cy="50" rx="18" ry="11" fill="#C8E6C9"/>
+          <!-- water label -->
+          <text x="240" y="280" font-family="Geist Mono,monospace" font-size="10" font-weight="500" fill="#1B5E20" text-anchor="middle" opacity="0.5" letter-spacing="3">VICTORIA HARBOUR · 維多利亞港</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <span>DIECAST CARS <em class="sep">/</em></span>
+        <span>TRADING CARDS <em class="sep">/</em></span>
+        <span>LIMITED EDITIONS <em class="sep">/</em></span>
+        <span>COLLECTIONS <em class="sep">/</em></span>
+        <span>DIY KITS <em class="sep">/</em></span>
+        <span>MTR MEETUP 地鐵交收 <em class="sep">/</em></span>
+        <span>SF EXPRESS 順豐 <em class="sep">/</em></span>
+        <span>18 DISTRICTS 18區 <em class="sep">/</em></span>
+        <span>ZERO LANDFILL 零堆填 <em class="sep">/</em></span>
+        <span>PSA 10 <em class="sep">/</em></span>
+        <span>1:64 SCALE <em class="sep">/</em></span>
+        <span>SEALED IN BOX <em class="sep">/</em></span>
+        <span>DIECAST CARS <em class="sep">/</em></span>
+        <span>TRADING CARDS <em class="sep">/</em></span>
+        <span>LIMITED EDITIONS <em class="sep">/</em></span>
+        <span>COLLECTIONS <em class="sep">/</em></span>
+        <span>DIY KITS <em class="sep">/</em></span>
+        <span>MTR MEETUP 地鐵交收 <em class="sep">/</em></span>
+        <span>SF EXPRESS 順豐 <em class="sep">/</em></span>
+        <span>18 DISTRICTS 18區 <em class="sep">/</em></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">3,800+</span><div class="stat-label">Toys rehomed</div></div>
+    <div class="stat"><span class="stat-num">18</span><div class="stat-label">Districts covered</div></div>
+    <div class="stat"><span class="stat-num">1.8t</span><div class="stat-label">Waste avoided</div></div>
+    <div class="stat"><span class="stat-num">98%</span><div class="stat-label">Happy buyers</div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">01</span>CATEGORIES AT LAUNCH</div>
+      <h2 class="section-title">Five worlds. Each with the <em>fields that actually matter.</em></h2>
+    </div>
+    <div class="cat-grid">
+      <article class="cat cat-1">
+        <span class="cat-num">001 / DIECAST</span>
+        <h3 class="cat-name">Diecast cars</h3>
+        <p class="cat-desc">From Hot Wheels treasure hunts to AUTOart 1:18s. Filter by scale, manufacturer, and series the way collectors actually search.</p>
+        <span class="cat-meta"><b>12</b> fields tracked</span>
+        <div class="cat-fields">
+          <span class="field">SCALE</span><span class="field">MAKE</span><span class="field">MODEL</span>
+          <span class="field">YEAR</span><span class="field">SERIES</span><span class="field">CONDITION</span>
+        </div>
+        <span class="cat-arrow">→</span>
+      </article>
+      <article class="cat cat-2">
+        <span class="cat-num">002 / TCG</span>
+        <h3 class="cat-name">Trading cards</h3>
+        <p class="cat-desc">Pokémon, MTG, sports, anime. Slabbed or raw — list with grading, set codes, and print details buyers care about.</p>
+        <span class="cat-meta"><b>14</b> fields tracked</span>
+        <div class="cat-fields">
+          <span class="field">GAME</span><span class="field">SET</span><span class="field">CARD #</span>
+          <span class="field">RARITY</span><span class="field">GRADE</span><span class="field">EDITION</span>
+        </div>
+        <span class="cat-arrow">→</span>
+      </article>
+      <article class="cat cat-3">
+        <span class="cat-num">003 / LIMITED</span>
+        <h3 class="cat-name">Limited editions</h3>
+        <p class="cat-desc">Numbered, dated, exclusive. Provenance-first.</p>
+        <span class="cat-meta"><b>9</b> fields</span>
+        <div class="cat-fields">
+          <span class="field">EDITION #</span><span class="field">RUN SIZE</span><span class="field">COA</span>
+        </div>
+        <span class="cat-arrow">→</span>
+      </article>
+      <article class="cat cat-4">
+        <span class="cat-num">004 / SETS</span>
+        <h3 class="cat-name">Collections</h3>
+        <p class="cat-desc">Whole sets, partial runs, themed lots. Sell the sum, not just the parts.</p>
+        <span class="cat-meta"><b>8</b> fields</span>
+        <div class="cat-fields">
+          <span class="field">THEME</span><span class="field">PIECES</span><span class="field">COMPLETENESS</span>
+        </div>
+        <span class="cat-arrow">→</span>
+      </article>
+      <article class="cat cat-5">
+        <span class="cat-num">005 / KITS</span>
+        <h3 class="cat-name">DIY kits</h3>
+        <p class="cat-desc">Gunpla, scale models, papercraft, electronics. Sealed or built — both belong here.</p>
+        <span class="cat-meta"><b>11</b> fields</span>
+        <div class="cat-fields">
+          <span class="field">GRADE</span><span class="field">SCALE</span><span class="field">SEALED?</span>
+        </div>
+        <span class="cat-arrow">→</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">02</span>WHY GREENER2MORROW</div>
+      <h2 class="section-title">The big marketplaces weren't built for this. <em>We are.</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why">
+        <span class="why-num">— 01</span>
+        <h3>Built for collectors, not everything-sellers.</h3>
+        <p>Every category has its own fields — grading, scale, edition, rarity. List and find in the language collectors already use.</p>
+        <div class="compare"><s>"vintage hot wheels good"</s><span class="arrow">→</span><b>1:64 / Redline / 1969 / Mint</b></div>
+      </div>
+      <div class="why">
+        <span class="why-num">— 02</span>
+        <h3>Hong Kong-first. MTR meetup built in.</h3>
+        <p>No other platform has MTR station handover baked into the listing flow. Safe, fast, free — or choose SF Express if you prefer.</p>
+        <div class="compare"><s>Generic platform</s><span class="arrow">→</span><b>MTR meetup + SF delivery</b></div>
+      </div>
+      <div class="why">
+        <span class="why-num">— 03</span>
+        <h3>Every sale keeps a toy out of landfill.</h3>
+        <p>Hong Kong sends over 11,000 tonnes to landfill daily. Every transaction here is a small act of resistance. We track the impact.</p>
+        <div class="compare"><s>Landfill 堆填區</s><span class="arrow">→</span><b>Second life 再生</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">03</span>HOW IT WORKS · 如何運作</div>
+      <h2 class="section-title">Three steps, end to end.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"><span>STEP 01</span><span class="label">LIST 刊登</span></div>
+        <div class="step-visual">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="28" width="260" height="12" rx="2" fill="#C8DFC0"/>
+            <rect x="20" y="50" width="180" height="12" rx="2" fill="#C8DFC0"/>
+            <rect x="20" y="74" width="80" height="20" rx="3" fill="#2E7D32"/>
+            <rect x="108" y="74" width="80" height="20" rx="3" fill="#111A0F"/>
+            <rect x="20" y="108" width="260" height="2" fill="#C8DFC0"/>
+            <rect x="20" y="120" width="160" height="10" rx="2" fill="#C8DFC0"/>
+          </svg>
+        </div>
+        <h3>Add the details that matter.</h3>
+        <p>Photos, condition, and the structured fields for your category. Forms adapt to what you're selling.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>STEP 02</span><span class="label">CONNECT 聯繫</span></div>
+        <div class="step-visual">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="75" r="28" fill="none" stroke="#111A0F" stroke-width="1.5"/>
+            <circle cx="220" cy="75" r="28" fill="none" stroke="#111A0F" stroke-width="1.5"/>
+            <line x1="108" y1="75" x2="192" y2="75" stroke="#2E7D32" stroke-width="2"/>
+            <polygon points="184,71 192,75 184,79" fill="#2E7D32"/>
+            <text x="80" y="79" font-family="Geist Mono,monospace" font-size="10" fill="#111A0F" text-anchor="middle">SELLER</text>
+            <text x="220" y="79" font-family="Geist Mono,monospace" font-size="10" fill="#111A0F" text-anchor="middle">BUYER</text>
+          </svg>
+        </div>
+        <h3>Chat directly, on the listing.</h3>
+        <p>Real-time messaging built in. Negotiate the MTR station, discuss condition, agree on price.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>STEP 03</span><span class="label">DEAL 交收</span></div>
+        <div class="step-visual">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="55" y="36" width="190" height="78" rx="5" fill="none" stroke="#111A0F" stroke-width="1.5"/>
+            <line x1="55" y1="56" x2="245" y2="56" stroke="#111A0F" stroke-width="1.5"/>
+            <circle cx="67" cy="46" r="3" fill="#2E7D32"/>
+            <circle cx="79" cy="46" r="3" fill="#C8DFC0"/>
+            <circle cx="91" cy="46" r="3" fill="#C8DFC0"/>
+            <text x="150" y="88" font-family="Geist Mono,monospace" font-size="13" fill="#111A0F" text-anchor="middle">★ ★ ★ ★ ★</text>
+            <text x="150" y="104" font-family="Geist Mono,monospace" font-size="8" fill="#5A7A50" text-anchor="middle">RATED AFTER DEAL</text>
+          </svg>
+        </div>
+        <h3>Meet at the MTR. Rate the trader.</h3>
+        <p>Pick a station, swap safely, both leave a rating. Or choose SF Express — your call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MTR MEETUP -->
+<section id="mtr" class="mtr-wrap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">04</span>MTR MEETUP · 地鐵交收</div>
+      <h2 class="section-title">Pick your line. Pick your station. <em>Meet safely.</em></h2>
+    </div>
+    <p style="font-size:14px;color:var(--muted);max-width:60ch;margin-bottom:0;line-height:1.7;">Sellers choose their MTR line then tick which stations they're happy to hand over at. Buyers pick from those stations — or toggle SF Express delivery instead. 賣家選地鐵線及車站，買家確認或選擇送貨。</p>
+
+    <div class="mtr-demo">
+      <!-- SELLER -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-badge badge-seller">賣家 SELLER</span>
+          <span class="panel-title">Set your meetup stations</span>
+        </div>
+        <label class="form-label" style="margin-top:0;">1. Choose MTR line 選地鐵線</label>
+        <div class="line-grid" id="sellerLineGrid"></div>
+        <div id="sellerStationBlock" style="display:none;">
+          <label class="form-label">2. Tick available stations 選可交收車站</label>
+          <div class="station-list" id="sellerStationList"></div>
+          <p style="font-size:10px;color:var(--muted);margin-top:4px;font-family:var(--font-mono);">CLICK TO ADD OR REMOVE · 點擊新增或移除</p>
+          <label class="form-label">Your selected stations 已選車站</label>
+          <div class="sel-summary" id="sellerSummary">
+            <span style="font-size:10px;color:var(--muted);font-style:italic;font-family:var(--font-mono);">NO STATIONS SELECTED YET · 未選車站</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUYER -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-badge badge-buyer">買家 BUYER</span>
+          <span class="panel-title">Choose how to collect</span>
+        </div>
+        <label class="form-label" style="margin-top:0;">Available MTR stations 可選車站</label>
+        <div class="station-list" id="buyerStationList" style="min-height:72px;">
+          <div style="padding:16px 14px;font-size:11px;color:var(--muted);font-style:italic;font-family:var(--font-mono);">WAITING FOR SELLER TO SELECT STATIONS…<br>等待賣家選擇車站…</div>
+        </div>
+        <div class="buyer-sel-box" id="buyerSelBox">
+          <span style="font-weight:500;color:#1B5E20;">✓ SELECTED: </span><span id="buyerSelName"></span>
+        </div>
+
+        <div class="chat-fallback" id="chatFallback" onclick="toggleChat()">
+          <div style="font-size:18px;">💬</div>
+          <div>
+            <div class="cf-title">None of these work? Chat the seller · 唔方便？聯絡賣家</div>
+            <div class="cf-sub">SUGGEST A DIFFERENT MTR STATION · 建議其他車站</div>
+          </div>
+        </div>
+        <div class="chat-msg" id="chatMsg">✓ CHAT OPENED — Send your preferred station. Seller usually replies within minutes.<br>對話已開啟！告訴賣家你方便的車站。</div>
+
+        <!-- DELIVERY -->
+        <div class="delivery-block" id="deliveryBlock">
+          <div class="del-header" onclick="toggleDelivery()">
+            <div class="del-title">📦 SF Express delivery 順豐送貨</div>
+            <div class="tog-sw" id="delToggle"><div class="tog-knob"></div></div>
+          </div>
+          <div class="del-body" id="delBody">
+            <p style="font-size:10px;font-family:var(--font-mono);color:var(--muted);margin-bottom:10px;margin-top:10px;">BUYER PAYS SHIPPING · 買家負責運費</p>
+            <table class="price-table">
+              <thead><tr><th>Service 服務</th><th>Price 運費</th></tr></thead>
+              <tbody>
+                <tr><td>📦 Small · up to 1 kg</td><td>HK$25</td></tr>
+                <tr><td>📦 Medium · 1–3 kg</td><td>HK$35</td></tr>
+                <tr><td>📦 Large · 3–5 kg</td><td>HK$55</td></tr>
+                <tr><td>🏠 Same-day express (HK Island / Kln)</td><td>HK$80</td></tr>
+                <tr><td>🏔 New Territories delivery 新界</td><td>HK$65</td></tr>
+              </tbody>
+            </table>
+            <p class="price-note">Payment held until delivery confirmed by buyer. Eco-friendly packaging required.<br>確認收貨後才發放付款，必須使用環保包裝。</p>
+          </div>
+        </div>
+
+        <div class="confirm-bar" id="confirmBar">
+          <div>
+            <div class="conf-text" id="confText">Confirm meetup</div>
+            <div class="conf-sub">Payment held securely until handover · 安全付款保障</div>
+          </div>
+          <button class="conf-btn">Confirm 確認</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtr-note">
+      <div style="font-size:20px;flex-shrink:0;">🛡️</div>
+      <div class="mtr-note-body">
+        <strong>Safe & trusted meetups · 安全交收保障.</strong> All MTR exchanges are logged in the app. We recommend meeting at the Customer Service Centre inside the station during opening hours. Payment is held until both parties confirm the handover. · 所有地鐵交收均有記錄。建議於車站客服中心交收，付款於雙方確認後才發放。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">05</span>OUR MISSION · 我們的使命</div>
+      <h2 class="section-title">Hong Kong deserves a <em>greener tomorrow.</em></h2>
+    </div>
+    <div class="mission-grid">
+      <div class="mission">
+        <h3>Every toy deserves a second chapter.</h3>
+        <p>Hong Kong generates over 11,000 tonnes of waste daily. We're starting with toys — giving every pre-loved plaything a second life and keeping it out of landfills like Tseung Kwan O.</p>
+        <div class="pill-row">
+          <span class="pill">ZERO SINGLE-USE PACKAGING</span>
+          <span class="pill">SF ECO DELIVERY</span>
+          <span class="pill">HK CHARITY PARTNERS</span>
+          <span class="pill">1% FOR REFORESTATION</span>
+          <span class="pill-red">支援廣東話</span>
+          <span class="pill-red">本地製造</span>
+        </div>
+      </div>
+      <div>
+        <div class="impact-box">
+          <div class="ib-label">HK ENVIRONMENTAL IMPACT · 環境影響</div>
+          <div class="impact-row">
+            <div class="impact-row-head"><span>Plastic kept from landfill 減少塑膠廢料</span><span>1,800 kg</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-row-head"><span>CO₂ emissions avoided 減少碳排放</span><span>740 kg</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-row-head"><span>Toys donated to HK schools 捐贈學校</span><span style="color:var(--red);">320</span></div>
+            <div class="bar-track"><div class="bar-fill red" style="width:38%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">06</span>WHAT HK BUYERS SAY · 買家心聲</div>
+      <h2 class="section-title">Loved across <em>Hong Kong.</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <p class="testi-text">"Listed my son's Matchbox collection on Sunday, sold by Monday morning. The MTR meetup at Mong Kok made it effortless."</p>
+        <div class="testi-author">— ANGELA · SELLER FROM TUEN MUN</div>
+      </div>
+      <div class="testi">
+        <p class="testi-text">"Found a retired LEGO set I'd been hunting for. SF Express delivered to Sham Shui Po next day, perfectly packed."</p>
+        <div class="testi-author">— KEVIN · BUYER FROM KOWLOON</div>
+      </div>
+      <div class="testi">
+        <p class="testi-text">"As a mum in Sha Tin, I love refreshing the toy box without buying new plastic. Greener2Morrow just makes sense for HK families."</p>
+        <div class="testi-author">— VIVIAN · BUYER FROM SHA TIN</div>
+      </div>
+      <div class="testi">
+        <p class="testi-text">"The Cantonese support is brilliant. Bought a vintage diecast for my dad in Yuen Long — arrived the same day."</p>
+        <div class="testi-author">— MICHAEL · BUYER FROM YUEN LONG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">07</span>FAQ</div>
+      <h2 class="section-title">Things you might be wondering.</h2>
+    </div>
+    <details><summary>When does it launch?</summary><p>We're in active development. Waitlist members will be the first to get access — and the first listings on the platform will come from this group.</p></details>
+    <details><summary>Is it free to list?</summary><p>Yes, listings are free at launch. We take a small fee only when a sale is completed. MTR meetups are always free for both parties.</p></details>
+    <details><summary>How does the MTR meetup work?</summary><p>Sellers choose their preferred MTR line and stations when listing. Buyers pick from those stations or choose SF Express delivery. If no station works, they can chat directly to agree on a different one. All exchanges are logged in the app for safety.</p></details>
+    <details><summary>What delivery options are available?</summary><p>SF Express is our partner courier. Buyers choose from standard (HK$25–55 depending on weight), same-day express in HK Island and Kowloon (HK$80), or New Territories delivery (HK$65). Payment is held securely until the buyer confirms receipt.</p></details>
+    <details><summary>Will more categories be added?</summary><p>Yes. The five launch categories are just the start. The platform is built so new collectible categories — each with their own structured fields — can be added without rebuilding anything.</p></details>
+    <details><summary>Is there Cantonese support? 有廣東話客服嗎？</summary><p>Yes — our customer support team is fully bilingual. You can reach us in Cantonese or English. 有，我們的客服團隊提供中英雙語支援。</p></details>
+  </div>
+</section>
+
+<!-- LISTINGS SECTION -->
+<section id="listings" class="ls-wrap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-index"><span class="num">08</span>MARKETPLACE · 市場</div>
+      <h2 class="section-title">Browse &amp; list <em>pre-loved toys.</em></h2>
+    </div>
+    <div class="ls-subhead">
+      <div class="ls-count">
+        <b id="lsCount">0</b>
+        LISTINGS LIVE · 刊登中
+      </div>
+      <button class="btn-add-listing" onclick="lsOpenAdd()">+ Add listing 刊登玩具</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="ls-filters">
+      <div class="ls-search-wrap">
+        <span class="ls-search-icon">⌕</span>
+        <input type="text" id="lsSearch" placeholder="Search listings… 搜索" oninput="lsApplyFilters()"/>
+      </div>
+      <div class="ls-sep"></div>
+      <button class="ls-filter-chip ls-active" onclick="lsSetFilter('all',this)">All</button>
+      <button class="ls-filter-chip" onclick="lsSetFilter('Diecast car models',this)">🚗 Diecast</button>
+      <button class="ls-filter-chip" onclick="lsSetFilter('Trading cards',this)">🃏 Cards</button>
+      <button class="ls-filter-chip" onclick="lsSetFilter('Limited edition',this)">⭐ Limited</button>
+      <button class="ls-filter-chip" onclick="lsSetFilter('Collections',this)">📦 Collections</button>
+      <button class="ls-filter-chip" onclick="lsSetFilter('DIY kits',this)">🔧 DIY</button>
+      <div class="ls-sep"></div>
+      <select class="ls-sort" id="lsSort" onchange="lsApplyFilters()">
+        <option value="newest">NEWEST FIRST</option>
+        <option value="price-asc">PRICE: LOW → HIGH</option>
+        <option value="price-desc">PRICE: HIGH → LOW</option>
+      </select>
+    </div>
+
+    <!-- Grid -->
+    <div class="ls-grid" id="lsGrid">
+      <div class="ls-empty">
+        <div class="ls-empty-icon">📦</div>
+        <div class="ls-empty-title">No listings yet</div>
+        <div class="ls-empty-sub">Be the first to list a pre-loved toy on Greener2Morrow!</div>
+        <button class="ls-empty-btn" onclick="lsOpenAdd()">+ Add first listing 刊登</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADD MODAL -->
+<div class="ls-overlay" id="lsAddOverlay">
+  <div class="ls-modal">
+    <div class="ls-mhead">
+      <h2>Add a listing 刊登玩具</h2>
+      <button class="ls-mclose" onclick="lsCloseAdd()">✕</button>
+    </div>
+    <div class="ls-mbody">
+      <div class="fg full">
+        <label>Photo 相片</label>
+        <div class="ls-img-upload" id="lsImgArea">
+          <input type="file" accept="image/*" id="lsImgFile" onchange="lsHandleImg(event)"/>
+          <img class="ls-img-prev" id="lsImgPrev" src="" alt=""/>
+          <div id="lsImgPh">
+            <div style="font-size:26px;margin-bottom:6px;">📷</div>
+            <div style="font-size:13px;font-weight:500;color:var(--ink-soft);">Upload a photo</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:4px;">JPG, PNG, WEBP</div>
+          </div>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg full"><label>Title 標題 <em>*</em></label><input class="fi" id="lsTitle" type="text" placeholder="e.g. Hot Wheels Ferrari F40 1:64"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Category 類別 <em>*</em></label>
+          <select class="fs" id="lsCat">
+            <option value="">Select category…</option>
+            <option>Diecast car models</option>
+            <option>Trading cards</option>
+            <option>Limited edition</option>
+            <option>Collections</option>
+            <option>DIY kits</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Condition 狀況 <em>*</em></label>
+          <select class="fs" id="lsCond">
+            <option value="">Select…</option>
+            <option>New in box</option>
+            <option>Like new</option>
+            <option>Very good</option>
+            <option>Good</option>
+            <option>Fair</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Price (HK$) 價錢 <em>*</em></label><input class="fi" id="lsPrice" type="number" min="1" placeholder="e.g. 120"/></div>
+        <div class="fg"><label>Seller name 賣家名稱 <em>*</em></label><input class="fi" id="lsSeller" type="text" placeholder="e.g. Kenny K."/></div>
+      </div>
+      <div class="fg full"><label>Description 描述</label><textarea class="ft" id="lsDesc" placeholder="Scale, brand, edition, defects, etc."></textarea></div>
+      <div class="fg full">
+        <label>MTR meetup stations 地鐵交收車站</label>
+        <div class="mtr-mini2">
+          <div class="mtr-mini2-head">1. Choose line 選地鐵線</div>
+          <div class="mtr-mini2-lines" id="lsMtrLines"></div>
+          <div class="mtr-mini2-head" style="border-top:1px solid var(--rule);">2. Pick stations 選車站</div>
+          <div class="mtr-mini2-stations" id="lsMtrStations"><span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">Select a line first…</span></div>
+          <div class="mtr-sel-display2" id="lsMtrSel"><span style="font-family:var(--font-mono);font-size:9px;color:var(--muted);">No stations selected</span></div>
+        </div>
+      </div>
+      <div class="fg full">
+        <label>Delivery 送貨</label>
+        <label class="del-opt">
+          <input type="checkbox" id="lsDelivery"/>
+          <div>
+            <div class="del-opt-lbl">📦 Offer SF Express delivery</div>
+            <div class="del-opt-sub">BUYER PAYS SHIPPING · HK$25–HK$80</div>
+          </div>
+        </label>
+      </div>
+    </div>
+    <div class="ls-mfoot">
+      <button class="btn-cancel2" onclick="lsCloseAdd()">Cancel</button>
+      <button class="btn-submit2" onclick="lsSubmit()">🌱 Publish listing 發布</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="ls-overlay" id="lsDetOverlay">
+  <div class="ls-modal" id="lsDetContent"></div>
+</div>
+
+<!-- TOAST -->
+<div class="ls-toast" id="lsToast"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Get in <em>before</em> the first listing.</h2>
+    <p class="lede">Founding waitlist members shape what we build first — MTR stations, categories, filters, features. Drop your email. Tell us what you collect.</p>
+    <form class="form-row" id="waitlist-form" novalidate>
+      <input type="email" name="email" required placeholder="you@somewhere.com" aria-label="Email address"/>
+      <button type="submit">Join waitlist <span>→</span></button>
+    </form>
+    <div class="form-meta"><span style="color:var(--green-lt);">✓</span> No spam. One launch email. Unsubscribe any time.</div>
+    <div class="form-success" id="form-success"><strong>You're in.</strong> Welcome. We'll be in touch when listings open.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="foot-inner">
+    <div>© 2026 GREENER2MORROW HONG KONG · 香港. ALL RIGHTS RESERVED.</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">聯絡我們</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── MTR DATA ── */
+const MTR_LINES = [
+  { id:'island', name:'Island Line', chi:'港島線', color:'#0075C2', bg:'#E6F2FF',
+    stations:[['Kennedy Town','堅尼地城'],['HKU','香港大學'],['Sai Ying Pun','西營盤'],['Sheung Wan','上環'],['Central','中環'],['Admiralty','金鐘'],['Wan Chai','灣仔'],['Causeway Bay','銅鑼灣'],['Tin Hau','天后'],['Fortress Hill','炮台山'],['North Point','北角'],['Quarry Bay','鰂魚涌'],['Tai Koo','太古'],['Sai Wan Ho','西灣河'],['Shau Kei Wan','筲箕灣'],['Heng Fa Chuen','杏花邨'],['Chai Wan','柴灣']]},
+  { id:'kwuntong', name:'Kwun Tong Line', chi:'觀塘線', color:'#1AAD3F', bg:'#E8F9EC',
+    stations:[['Whampoa','黃埔'],['Ho Man Tin','何文田'],['Yau Ma Tei','油麻地'],['Mong Kok','旺角'],['Prince Edward','太子'],['Shek Kip Mei','石硤尾'],['Lok Fu','樂富'],['Wong Tai Sin','黃大仙'],['Diamond Hill','鑽石山'],['Choi Hung','彩虹'],['Kowloon Bay','九龍灣'],['Ngau Tau Kok','牛頭角'],['Kwun Tong','觀塘'],['Lam Tin','藍田'],['Yau Tong','油塘'],['Tiu Keng Leng','調景嶺']]},
+  { id:'tsuenwanl', name:'Tsuen Wan Line', chi:'荃灣線', color:'#E60012', bg:'#FFECEC',
+    stations:[['Tsuen Wan','荃灣'],['Tai Wo Hau','大窩口'],['Kwai Hing','葵興'],['Kwai Fong','葵芳'],['Lai King','荔景'],['Mei Foo','美孚'],['Lai Chi Kok','荔枝角'],['Cheung Sha Wan','長沙灣'],['Sham Shui Po','深水埗'],['Prince Edward','太子'],['Mong Kok','旺角'],['Yau Ma Tei','油麻地'],['Jordan','佐敦'],['Tsim Sha Tsui','尖沙咀'],['Admiralty','金鐘'],['Central','中環']]},
+  { id:'tkol', name:'Tseung Kwan O Line', chi:'將軍澳線', color:'#7D499A', bg:'#F3EEFF',
+    stations:[['North Point','北角'],['Quarry Bay','鰂魚涌'],['Yau Tong','油塘'],['Tiu Keng Leng','調景嶺'],['Tseung Kwan O','將軍澳'],['Hang Hau','坑口'],['Po Lam','寶琳'],['LOHAS Park','日出康城']]},
+  { id:'tungchung', name:'Tung Chung Line', chi:'東涌線', color:'#F7943D', bg:'#FFF3E8',
+    stations:[['Tung Chung','東涌'],['Sunny Bay','欣澳'],['Tsing Yi','青衣'],['Nam Cheong','南昌'],['Olympic','奧運'],['Kowloon','九龍'],['Hong Kong','香港']]},
+  { id:'eastrail', name:'East Rail Line', chi:'東鐵線', color:'#53B7E8', bg:'#EAF7FF',
+    stations:[['Lo Wu','羅湖'],['Lok Ma Chau','落馬洲'],['Sheung Shui','上水'],['Fanling','粉嶺'],['Tai Wo','太和'],['Tai Po Market','大埔市'],['University','大學'],['Racecourse','馬場'],['Fo Tan','火炭'],['Sha Tin','沙田'],['Tai Wai','大圍'],['Kowloon Tong','九龍塘'],['Mong Kok East','旺角東'],['Hung Hom','紅磡'],['Exhibition Centre','會展'],['Admiralty','金鐘']]},
+  { id:'tuenma', name:'Tuen Ma Line', chi:'屯馬線', color:'#863A1A', bg:'#F9EDE8',
+    stations:[['Wu Kai Sha','烏溪沙'],['Ma On Shan','馬鞍山'],['Heng On','恒安'],['Tai Shui Hang','大水坑'],['Shek Mun','石門'],['City One','第一城'],['Sha Tin Wai','沙田圍'],['Che Kung Temple','車公廟'],['Sha Tin','沙田'],['Tai Wai','大圍'],['Hin Keng','顯徑'],['Diamond Hill','鑽石山'],['Kai Tak','啟德'],['Sung Wong Toi','宋皇臺'],['To Kwa Wan','土瓜灣'],['Ho Man Tin','何文田'],['Hung Hom','紅磡'],['East Tsim Sha Tsui','尖東'],['Austin','柯士甸'],['Nam Cheong','南昌'],['Tsuen Wan West','荃灣西'],['Mei Foo','美孚'],['Kam Sheung Road','錦上路'],['Yuen Long','元朗'],['Long Ping','朗屏'],['Tin Shui Wai','天水圍'],['Siu Hong','兆康'],['Tuen Mun','屯門']]},
+  { id:'southisland', name:'South Island Line', chi:'南港島線', color:'#B3B300', bg:'#FAFADC',
+    stations:[['Admiralty','金鐘'],['Ocean Park','海洋公園'],['Wong Chuk Hang','黃竹坑'],['Lei Tung','利東'],['South Horizons','海怡半島']]},
+];
+
+let sellerLine = null, sellerStations = [], buyerStation = null, deliveryOn = false, chatOpen = false;
+
+/* Init line grid */
+(function() {
+  const g = document.getElementById('sellerLineGrid');
+  g.innerHTML = MTR_LINES.map(l =>
+    `<div class="line-pill" id="spill_${l.id}" style="background:${l.bg};" onclick="pickSellerLine('${l.id}')">
+      <div class="line-dot" style="background:${l.color};"></div>
+      <div class="line-name">${l.name}<br><small>${l.chi}</small></div>
+    </div>`
+  ).join('');
+})();
+
+function pickSellerLine(id) {
+  sellerLine = id;
+  document.querySelectorAll('.line-pill').forEach(p => p.classList.remove('selected'));
+  document.getElementById('spill_'+id).classList.add('selected');
+  document.getElementById('sellerStationBlock').style.display = 'block';
+  renderSellerList();
+}
+
+function renderSellerList() {
+  const line = MTR_LINES.find(l => l.id === sellerLine);
+  document.getElementById('sellerStationList').innerHTML = line.stations.map(([eng,chi]) => {
+    const added = sellerStations.some(s => s.eng === eng && s.lineId === sellerLine);
+    return `<div class="station-row ${added?'row-added':''}" onclick="toggleSStation('${eng}','${chi}','${sellerLine}')">
+      <span><span>${eng}</span><span class="s-chi">${chi}</span></span>
+      <span style="font-size:13px;color:${added?'#2E7D32':'#C8DFC0'};">${added?'✓':'+'}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleSStation(eng, chi, lineId) {
+  const idx = sellerStations.findIndex(s => s.eng === eng && s.lineId === lineId);
+  if (idx > -1) sellerStations.splice(idx, 1); else sellerStations.push({eng, chi, lineId});
+  renderSellerList(); renderSellerSummary(); renderBuyerList();
+}
+
+function renderSellerSummary() {
+  const el = document.getElementById('sellerSummary');
+  if (!sellerStations.length) {
+    el.innerHTML = '<span style="font-size:10px;color:var(--muted);font-style:italic;font-family:var(--font-mono);">NO STATIONS SELECTED YET · 未選車站</span>';
+    return;
+  }
+  el.innerHTML = sellerStations.map(s => {
+    const line = MTR_LINES.find(l => l.id === s.lineId);
+    return `<span class="sel-chip"><span style="width:7px;height:7px;border-radius:50%;background:${line.color};display:inline-block;"></span>${s.eng} <span class="s-chi">${s.chi}</span><span class="rm" onclick="toggleSStation('${s.eng}','${s.chi}','${s.lineId}')">✕</span></span>`;
+  }).join('');
+}
+
+function renderBuyerList() {
+  const el = document.getElementById('buyerStationList');
+  if (!sellerStations.length) {
+    el.innerHTML = '<div style="padding:14px;font-size:11px;color:var(--muted);font-style:italic;font-family:var(--font-mono);">WAITING FOR SELLER TO SELECT STATIONS…<br>等待賣家選擇車站…</div>';
+    return;
+  }
+  el.innerHTML = sellerStations.map(s => {
+    const line = MTR_LINES.find(l => l.id === s.lineId);
+    const sel = buyerStation && buyerStation.eng === s.eng && buyerStation.lineId === s.lineId;
+    return `<div class="station-row ${sel?'row-selected':''}" onclick="pickBuyerStation('${s.eng}','${s.chi}','${s.lineId}')">
+      <span>
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${line.color};margin-right:6px;vertical-align:middle;"></span>
+        ${s.eng}<span class="s-chi">${s.chi}</span>
+        <span class="s-line-tag" style="background:${line.color};">${line.chi}</span>
+      </span>
+      <span style="font-size:13px;color:var(--green);">${sel?'✓':''}</span>
+    </div>`;
+  }).join('');
+}
+
+function pickBuyerStation(eng, chi, lineId) {
+  buyerStation = {eng, chi, lineId};
+  renderBuyerList();
+  const box = document.getElementById('buyerSelBox');
+  box.style.display = 'block';
+  document.getElementById('buyerSelName').textContent = eng + ' ' + chi + ' Station 站';
+  if (deliveryOn) toggleDelivery();
+  updateConfirmBar();
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatFallback').classList.toggle('open', chatOpen);
+  document.getElementById('chatMsg').classList.toggle('show', chatOpen);
+}
+
+function toggleDelivery() {
+  deliveryOn = !deliveryOn;
+  document.getElementById('delToggle').classList.toggle('on', deliveryOn);
+  document.getElementById('delBody').classList.toggle('show', deliveryOn);
+  document.getElementById('deliveryBlock').classList.toggle('on', deliveryOn);
+  if (deliveryOn) { buyerStation = null; renderBuyerList(); document.getElementById('buyerSelBox').style.display='none'; }
+  updateConfirmBar();
+}
+
+function updateConfirmBar() {
+  const bar = document.getElementById('confirmBar');
+  const txt = document.getElementById('confText');
+  if (deliveryOn) { bar.classList.add('show'); txt.textContent = '📦 Confirm SF Express delivery 確認順豐送貨'; }
+  else if (buyerStation) { bar.classList.add('show'); txt.textContent = '🚇 Confirm meetup at ' + buyerStation.eng + ' ' + buyerStation.chi; }
+  else bar.classList.remove('show');
+}
+
+/* Waitlist form */
+function wireForm(formId, successId) {
+  const form = document.getElementById(formId);
+  const success = document.getElementById(successId);
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = form.querySelector('input[type=email]').value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { form.querySelector('input').focus(); return; }
+    console.log('Waitlist signup:', email);
+    form.style.display = 'none';
+    success.classList.add('visible');
+  });
+}
+wireForm('waitlist-form','form-success');
+
+/* ════════════════════════════════
+   LISTINGS SECTION JS
+   ════════════════════════════════ */
+const LS_CAT_COLORS = {
+  'Diecast car models':'#1565C0','Trading cards':'#2E7D32',
+  'Limited edition':'#6A1B9A','Collections':'#E65100','DIY kits':'#00695C'
+};
+const LS_CAT_EMOJI = {
+  'Diecast car models':'🚗','Trading cards':'🃏',
+  'Limited edition':'⭐','Collections':'📦','DIY kits':'🔧'
+};
+const LS_MTR = [
+  {id:'island',name:'Island',chi:'港島線',color:'#0075C2',bg:'#E6F2FF',stations:[['Kennedy Town','堅尼地城'],['HKU','香港大學'],['Sai Ying Pun','西營盤'],['Sheung Wan','上環'],['Central','中環'],['Admiralty','金鐘'],['Wan Chai','灣仔'],['Causeway Bay','銅鑼灣'],['Tin Hau','天后'],['Fortress Hill','炮台山'],['North Point','北角'],['Quarry Bay','鰂魚涌'],['Tai Koo','太古'],['Sai Wan Ho','西灣河'],['Shau Kei Wan','筲箕灣'],['Heng Fa Chuen','杏花邨'],['Chai Wan','柴灣']]},
+  {id:'kwuntong',name:'Kwun Tong',chi:'觀塘線',color:'#1AAD3F',bg:'#E8F9EC',stations:[['Whampoa','黃埔'],['Ho Man Tin','何文田'],['Yau Ma Tei','油麻地'],['Mong Kok','旺角'],['Prince Edward','太子'],['Shek Kip Mei','石硤尾'],['Lok Fu','樂富'],['Wong Tai Sin','黃大仙'],['Diamond Hill','鑽石山'],['Choi Hung','彩虹'],['Kowloon Bay','九龍灣'],['Ngau Tau Kok','牛頭角'],['Kwun Tong','觀塘'],['Lam Tin','藍田'],['Yau Tong','油塘'],['Tiu Keng Leng','調景嶺']]},
+  {id:'tsuenwan',name:'Tsuen Wan',chi:'荃灣線',color:'#E60012',bg:'#FFECEC',stations:[['Tsuen Wan','荃灣'],['Tai Wo Hau','大窩口'],['Kwai Hing','葵興'],['Kwai Fong','葵芳'],['Lai King','荔景'],['Mei Foo','美孚'],['Lai Chi Kok','荔枝角'],['Cheung Sha Wan','長沙灣'],['Sham Shui Po','深水埗'],['Prince Edward','太子'],['Mong Kok','旺角'],['Yau Ma Tei','油麻地'],['Jordan','佐敦'],['Tsim Sha Tsui','尖沙咀'],['Admiralty','金鐘'],['Central','中環']]},
+  {id:'tkol',name:'Tseung Kwan O',chi:'將軍澳線',color:'#7D499A',bg:'#F3EEFF',stations:[['North Point','北角'],['Quarry Bay','鰂魚涌'],['Yau Tong','油塘'],['Tiu Keng Leng','調景嶺'],['Tseung Kwan O','將軍澳'],['Hang Hau','坑口'],['Po Lam','寶琳'],['LOHAS Park','日出康城']]},
+  {id:'tungchung',name:'Tung Chung',chi:'東涌線',color:'#F7943D',bg:'#FFF3E8',stations:[['Tung Chung','東涌'],['Sunny Bay','欣澳'],['Tsing Yi','青衣'],['Nam Cheong','南昌'],['Olympic','奧運'],['Kowloon','九龍'],['Hong Kong','香港']]},
+  {id:'eastrail',name:'East Rail',chi:'東鐵線',color:'#53B7E8',bg:'#EAF7FF',stations:[['Lo Wu','羅湖'],['Lok Ma Chau','落馬洲'],['Sheung Shui','上水'],['Fanling','粉嶺'],['Tai Wo','太和'],['Tai Po Market','大埔市'],['University','大學'],['Racecourse','馬場'],['Fo Tan','火炭'],['Sha Tin','沙田'],['Tai Wai','大圍'],['Kowloon Tong','九龍塘'],['Mong Kok East','旺角東'],['Hung Hom','紅磡'],['Exhibition Centre','會展'],['Admiralty','金鐘']]},
+  {id:'tuenma',name:'Tuen Ma',chi:'屯馬線',color:'#863A1A',bg:'#F9EDE8',stations:[['Wu Kai Sha','烏溪沙'],['Ma On Shan','馬鞍山'],['Heng On','恒安'],['Tai Shui Hang','大水坑'],['Shek Mun','石門'],['City One','第一城'],['Sha Tin Wai','沙田圍'],['Che Kung Temple','車公廟'],['Sha Tin','沙田'],['Tai Wai','大圍'],['Hin Keng','顯徑'],['Diamond Hill','鑽石山'],['Kai Tak','啟德'],['Sung Wong Toi','宋皇臺'],['To Kwa Wan','土瓜灣'],['Ho Man Tin','何文田'],['Hung Hom','紅磡'],['East Tsim Sha Tsui','尖東'],['Austin','柯士甸'],['Nam Cheong','南昌'],['Tsuen Wan West','荃灣西'],['Mei Foo','美孚'],['Kam Sheung Road','錦上路'],['Yuen Long','元朗'],['Long Ping','朗屏'],['Tin Shui Wai','天水圍'],['Siu Hong','兆康'],['Tuen Mun','屯門']]},
+  {id:'southisland',name:'South Island',chi:'南港島線',color:'#B3B300',bg:'#FAFADC',stations:[['Admiralty','金鐘'],['Ocean Park','海洋公園'],['Wong Chuk Hang','黃竹坑'],['Lei Tung','利東'],['South Horizons','海怡半島']]},
+];
+
+let lsListings = JSON.parse(localStorage.getItem('g2m_listings')||'[]');
+let lsFilter = 'all', lsFormLine = null, lsFormStations = [];
+
+// init
+(function lsInit(){
+  document.getElementById('lsMtrLines').innerHTML = LS_MTR.map(l =>
+    `<div class="mtr-mini2-line" id="lsfl_${l.id}" style="background:${l.bg};" onclick="lsPickLine('${l.id}')">
+      <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${l.color};margin-right:4px;vertical-align:middle;"></span>${l.name} <span style="opacity:0.6;font-size:8px;">${l.chi}</span>
+    </div>`
+  ).join('');
+  lsRender();
+})();
+
+function lsPickLine(id){
+  lsFormLine=id;
+  document.querySelectorAll('.mtr-mini2-line').forEach(l=>l.classList.remove('sel2'));
+  document.getElementById('lsfl_'+id).classList.add('sel2');
+  const line=LS_MTR.find(l=>l.id===id);
+  document.getElementById('lsMtrStations').innerHTML=line.stations.map(([e,c])=>{
+    const p=lsFormStations.some(s=>s.eng===e&&s.lineId===id);
+    return `<div class="mtr-chip2${p?' picked2':''}" onclick="lsToggleStation('${e}','${c}','${id}','${line.color}')">${e} <span style="opacity:0.6;">${c}</span></div>`;
+  }).join('');
+}
+function lsToggleStation(eng,chi,lineId,lineColor){
+  const idx=lsFormStations.findIndex(s=>s.eng===eng&&s.lineId===lineId);
+  if(idx>-1)lsFormStations.splice(idx,1); else lsFormStations.push({eng,chi,lineId,lineColor});
+  lsPickLine(lineId); lsRenderSelStations();
+}
+function lsRenderSelStations(){
+  const el=document.getElementById('lsMtrSel');
+  if(!lsFormStations.length){el.innerHTML='<span style="font-family:var(--font-mono);font-size:9px;color:var(--muted);">No stations selected</span>';return;}
+  el.innerHTML=lsFormStations.map(s=>`<div class="mtr-sel-chip2" style="border-color:${s.lineColor}20;"><span style="width:5px;height:5px;border-radius:50%;background:${s.lineColor};display:inline-block;"></span><span>${s.eng}</span><span class="x2" onclick="lsToggleStation('${s.eng}','${s.chi}','${s.lineId}','${s.lineColor}')">✕</span></div>`).join('');
+}
+
+function lsHandleImg(e){
+  const file=e.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const p=document.getElementById('lsImgPrev');
+    p.src=ev.target.result; p.classList.add('show');
+    document.getElementById('lsImgPh').style.display='none';
+    document.getElementById('lsImgArea').classList.add('has-img');
+  };
+  r.readAsDataURL(file);
+}
+
+function lsOpenAdd(){
+  lsResetForm();
+  document.getElementById('lsAddOverlay').classList.add('open');
+  document.getElementById('lsTitle').focus();
+}
+function lsCloseAdd(){ document.getElementById('lsAddOverlay').classList.remove('open'); }
+function lsResetForm(){
+  ['lsTitle','lsPrice','lsSeller','lsDesc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('lsCat').value='';
+  document.getElementById('lsCond').value='';
+  document.getElementById('lsDelivery').checked=false;
+  lsFormLine=null; lsFormStations=[];
+  document.querySelectorAll('.mtr-mini2-line').forEach(l=>l.classList.remove('sel2'));
+  document.getElementById('lsMtrStations').innerHTML='<span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">Select a line first…</span>';
+  document.getElementById('lsMtrSel').innerHTML='<span style="font-family:var(--font-mono);font-size:9px;color:var(--muted);">No stations selected</span>';
+  document.getElementById('lsImgPrev').classList.remove('show');
+  document.getElementById('lsImgPrev').src='';
+  document.getElementById('lsImgPh').style.display='';
+  document.getElementById('lsImgArea').classList.remove('has-img');
+  document.getElementById('lsImgFile').value='';
+}
+
+function lsSubmit(){
+  const title=document.getElementById('lsTitle').value.trim();
+  const cat=document.getElementById('lsCat').value;
+  const cond=document.getElementById('lsCond').value;
+  const price=document.getElementById('lsPrice').value;
+  const seller=document.getElementById('lsSeller').value.trim();
+  const desc=document.getElementById('lsDesc').value.trim();
+  const delivery=document.getElementById('lsDelivery').checked;
+  const imgSrc=document.getElementById('lsImgPrev').src;
+  if(!title||!cat||!cond||!price||!seller){lsShowToast('⚠️ Please fill in all required fields');return;}
+  const item={id:Date.now().toString(),title,cat,cond,price:parseFloat(price),seller,desc,delivery,stations:[...lsFormStations],img:imgSrc&&imgSrc!==window.location.href?imgSrc:null,createdAt:Date.now()};
+  lsListings.unshift(item);
+  localStorage.setItem('g2m_listings',JSON.stringify(lsListings));
+  lsCloseAdd(); lsRender();
+  lsShowToast('🌱 Listing published! 已發布');
+}
+
+function lsSetFilter(cat,el){
+  lsFilter=cat;
+  document.querySelectorAll('.ls-filter-chip').forEach(c=>c.classList.remove('ls-active'));
+  el.classList.add('ls-active'); lsApplyFilters();
+}
+function lsApplyFilters(){
+  const q=document.getElementById('lsSearch').value.toLowerCase();
+  const sort=document.getElementById('lsSort').value;
+  let f=[...lsListings];
+  if(lsFilter!=='all') f=f.filter(l=>l.cat===lsFilter);
+  if(q) f=f.filter(l=>l.title.toLowerCase().includes(q)||(l.desc||'').toLowerCase().includes(q));
+  if(sort==='price-asc') f.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc') f.sort((a,b)=>b.price-a.price);
+  else f.sort((a,b)=>b.createdAt-a.createdAt);
+  lsRender(f);
+}
+
+function lsRender(data){
+  const arr=data!==undefined?data:lsListings;
+  const grid=document.getElementById('lsGrid');
+  document.getElementById('lsCount').textContent=lsListings.length;
+  if(!arr.length){
+    grid.innerHTML=data!==undefined
+      ?`<div class="ls-empty"><div class="ls-empty-icon">🔍</div><div class="ls-empty-title">No results</div><div class="ls-empty-sub">Try a different search or filter</div></div>`
+      :`<div class="ls-empty"><div class="ls-empty-icon">📦</div><div class="ls-empty-title">No listings yet</div><div class="ls-empty-sub">Be the first to list a pre-loved toy!</div><button class="ls-empty-btn" onclick="lsOpenAdd()">+ Add first listing 刊登</button></div>`;
+    return;
+  }
+  grid.innerHTML=arr.map(l=>{
+    const color=LS_CAT_COLORS[l.cat]||'#2E7D32';
+    const emoji=LS_CAT_EMOJI[l.cat]||'📦';
+    const meetup=l.stations&&l.stations.length?`🚇 ${l.stations.length} station${l.stations.length>1?'s':''}`:l.delivery?'📦 Delivery only':'—';
+    return `<div class="ls-card" onclick="lsOpenDet('${l.id}')">
+      <div class="ls-card-img">
+        ${l.img?`<img src="${l.img}" alt="${l.title}" loading="lazy"/>`:`<div class="ls-no-img">${emoji}</div>`}
+        <span class="ls-cat-badge" style="background:${color};">${l.cat}</span>
+        <span class="ls-cond-badge">${l.cond}</span>
+      </div>
+      <div class="ls-card-body">
+        <div class="ls-card-title">${l.title}</div>
+        ${l.desc?`<div class="ls-card-desc">${l.desc}</div>`:''}
+        <div class="ls-card-foot">
+          <div><div class="ls-price">HK$${l.price.toLocaleString()}</div><div class="ls-meetup">${meetup}</div></div>
+          <div class="ls-seller"><span class="ls-dot"></span>${l.seller}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function lsOpenDet(id){
+  const l=lsListings.find(x=>x.id===id); if(!l)return;
+  const color=LS_CAT_COLORS[l.cat]||'#2E7D32';
+  const emoji=LS_CAT_EMOJI[l.cat]||'📦';
+  const date=new Date(l.createdAt).toLocaleDateString('en-HK',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('lsDetContent').innerHTML=`
+    <div class="ls-mhead" style="padding-bottom:14px;"><h2 style="font-size:16px;"></h2><button class="ls-mclose" onclick="lsCloseDet()">✕</button></div>
+    <div class="det-img">${l.img?`<img src="${l.img}" alt="${l.title}"/>`:`<span>${emoji}</span>`}</div>
+    <div class="det-body">
+      <span class="det-cat" style="background:${color};">${l.cat}</span>
+      <h2 class="det-title">${l.title}</h2>
+      <div class="det-price">HK$${l.price.toLocaleString()}</div>
+      ${l.desc?`<p class="det-desc">${l.desc}</p>`:''}
+      <div class="det-grid">
+        <div class="det-field"><div class="det-field-lbl">Condition</div><div class="det-field-val">${l.cond}</div></div>
+        <div class="det-field"><div class="det-field-lbl">Seller 賣家</div><div class="det-field-val">${l.seller}</div></div>
+        <div class="det-field"><div class="det-field-lbl">Listed 日期</div><div class="det-field-val">${date}</div></div>
+        <div class="det-field"><div class="det-field-lbl">Delivery 送貨</div><div class="det-field-val">${l.delivery?'📦 SF Express available':'MTR meetup only'}</div></div>
+      </div>
+      ${l.stations&&l.stations.length?`<div class="det-mtr"><div class="det-mtr-lbl">MTR meetup stations</div><div class="det-mtr-chips">${l.stations.map(s=>`<span class="det-mtr-chip" style="background:${s.lineColor};">🚇 ${s.eng} ${s.chi}</span>`).join('')}</div></div>`:''}
+      <div class="det-actions">
+        <button class="btn-contact2" onclick="lsShowToast('💬 Chat feature coming soon! 聊天功能即將推出')">💬 Contact seller 聯絡賣家</button>
+        <button class="btn-del2" onclick="lsDelete('${l.id}')">🗑 Remove</button>
+      </div>
+    </div>`;
+  document.getElementById('lsDetOverlay').classList.add('open');
+}
+function lsCloseDet(){ document.getElementById('lsDetOverlay').classList.remove('open'); }
+function lsDelete(id){
+  lsListings=lsListings.filter(l=>l.id!==id);
+  localStorage.setItem('g2m_listings',JSON.stringify(lsListings));
+  lsCloseDet(); lsRender(); lsShowToast('🗑 Listing removed');
+}
+function lsShowToast(msg){
+  const t=document.getElementById('lsToast'); t.innerHTML=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.getElementById('lsAddOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)lsCloseAdd();});
+document.getElementById('lsDetOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)lsCloseDet();});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){lsCloseAdd();lsCloseDet();} });
+</script>
+
+<!-- ============ AI CHAT WIDGET ============ -->
+<style>
+/* Bubble button */
+#ai-chat-btn {
+  position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--green); color: #fff; border: none;
+  box-shadow: 0 4px 20px rgba(46,125,50,0.4);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; transition: transform .2s, box-shadow .2s;
+  font-family: var(--font-sans);
+}
+#ai-chat-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(46,125,50,0.5); }
+#ai-chat-btn .badge {
+  position: absolute; top: -3px; right: -3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--red); border: 2px solid var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 8px; color: #fff; font-weight: 500;
+}
+
+/* Chat panel */
+#ai-chat-panel {
+  position: fixed; bottom: 96px; right: 28px; z-index: 999;
+  width: 360px; max-height: 560px;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 10px;
+  box-shadow: 0 12px 48px rgba(17,26,15,0.15);
+  display: none; flex-direction: column; overflow: hidden;
+  font-family: var(--font-sans);
+}
+#ai-chat-panel.open { display: flex; }
+
+/* Panel header */
+.acp-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: var(--green); color: #fff;
+  flex-shrink: 0;
+}
+.acp-header-left { display: flex; align-items: center; gap: 10px; }
+.acp-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.acp-title { font-size: 13px; font-weight: 500; }
+.acp-sub { font-family: var(--font-mono); font-size: 9px; opacity: 0.7; letter-spacing: 0.06em; margin-top: 1px; }
+.acp-close {
+  background: none; border: none; color: rgba(255,255,255,0.8);
+  font-size: 18px; cursor: pointer; line-height: 1; padding: 4px;
+}
+.acp-close:hover { color: #fff; }
+
+/* Suggested questions */
+.acp-suggestions {
+  padding: 12px 14px 4px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.acp-suggestion-label {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
+}
+.acp-suggestion {
+  background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 4px;
+  padding: 7px 10px; font-size: 12px; color: var(--ink-soft); cursor: pointer;
+  text-align: left; transition: border-color .15s, background .15s;
+  font-family: var(--font-sans);
+}
+.acp-suggestion:hover { border-color: var(--green); background: #fff; color: var(--green); }
+
+/* Messages area */
+.acp-messages {
+  flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.acp-messages::-webkit-scrollbar { width: 3px; }
+.acp-messages::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg.user { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 11px;
+}
+.msg.bot .msg-avatar { background: var(--bg-alt); border: 1px solid var(--rule); }
+.msg.user .msg-avatar { background: var(--green); color: #fff; }
+.msg-bubble {
+  max-width: 78%; padding: 9px 12px; border-radius: 8px; font-size: 13px; line-height: 1.55;
+}
+.msg.bot .msg-bubble { background: #fff; border: 1px solid var(--rule); color: var(--ink); border-radius: 2px 8px 8px 8px; }
+.msg.user .msg-bubble { background: var(--green); color: #fff; border-radius: 8px 2px 8px 8px; }
+
+/* Typing indicator */
+.msg-typing .msg-bubble { padding: 12px 14px; }
+.typing-dots { display: flex; gap: 4px; }
+.typing-dots span {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--muted);
+  animation: blink 1.2s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: .2s; }
+.typing-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%,80%,100%{opacity:.2;} 40%{opacity:1;} }
+
+/* Input row */
+.acp-input-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-top: 1px solid var(--rule); flex-shrink: 0;
+  background: var(--bg);
+}
+.acp-input {
+  flex: 1; border: 1px solid var(--rule); border-radius: 4px;
+  padding: 9px 12px; font-size: 13px; font-family: var(--font-sans);
+  color: var(--ink); background: #fff; outline: none;
+  transition: border-color .15s;
+}
+.acp-input:focus { border-color: var(--green); }
+.acp-input::placeholder { color: var(--muted); }
+.acp-send {
+  width: 34px; height: 34px; border-radius: 4px;
+  background: var(--green); color: #fff; border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 15px; flex-shrink: 0;
+  transition: background .15s;
+}
+.acp-send:hover { background: #1B5E20; }
+.acp-send:disabled { background: var(--rule); cursor: not-allowed; }
+
+/* Powered by */
+.acp-footer {
+  padding: 6px 12px; font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.05em; color: var(--muted); text-align: center;
+  border-top: 1px solid var(--rule); background: var(--bg); flex-shrink: 0;
+}
+</style>
+
+<!-- Chat trigger button -->
+<button id="ai-chat-btn" onclick="toggleAIChat()" aria-label="Open AI assistant">
+  🌱
+  <span class="badge">AI</span>
+</button>
+
+<!-- Chat panel -->
+<div id="ai-chat-panel">
+  <div class="acp-header">
+    <div class="acp-header-left">
+      <div class="acp-avatar">🌱</div>
+      <div>
+        <div class="acp-title">Greener2Morrow Assistant</div>
+        <div class="acp-sub">POWERED BY CLAUDE AI · 由Claude AI驅動</div>
+      </div>
+    </div>
+    <button class="acp-close" onclick="toggleAIChat()">✕</button>
+  </div>
+
+  <div class="acp-suggestions" id="acpSuggestions">
+    <div class="acp-suggestion-label">Quick questions · 快速提問</div>
+    <button class="acp-suggestion" onclick="askSuggested(this)">How does MTR meetup work? 地鐵交收如何運作？</button>
+    <button class="acp-suggestion" onclick="askSuggested(this)">What are the SF Express delivery prices?</button>
+    <button class="acp-suggestion" onclick="askSuggested(this)">What categories can I sell on Greener2Morrow?</button>
+    <button class="acp-suggestion" onclick="askSuggested(this)">Is it free to list a toy? 刊登免費嗎？</button>
+  </div>
+
+  <div class="acp-messages" id="acpMessages">
+    <div class="msg bot">
+      <div class="msg-avatar">🌱</div>
+      <div class="msg-bubble">
+        Hi! I'm the Greener2Morrow assistant. Ask me anything about buying, selling, MTR meetups, delivery, or our categories. 你好！有任何問題都可以問我。
+      </div>
+    </div>
+  </div>
+
+  <div class="acp-input-row">
+    <input class="acp-input" id="acpInput" type="text" placeholder="Ask me anything… 有咩問題？" maxlength="300"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage();}"/>
+    <button class="acp-send" id="acpSend" onclick="sendAIMessage()">↑</button>
+  </div>
+  <div class="acp-footer">CLAUDE AI BY ANTHROPIC · GREENER2MORROW HK 2026</div>
+</div>
+
+<script>
+/* ── AI CHAT ── */
+let chatOpen2 = false;
+let aiLoading = false;
+
+const SYSTEM_PROMPT = `You are the friendly bilingual assistant for Greener2Morrow, Hong Kong's pre-loved toy marketplace. You speak English and Cantonese. Keep answers concise (2-4 sentences max). Be warm and helpful.
+
+Key facts about Greener2Morrow:
+- Hong Kong-only second-hand marketplace for toys and collectibles
+- Categories: Diecast car models, Trading cards, Limited editions, Collections, DIY kits
+- MTR meetup: Sellers choose their MTR line and stations. Buyers pick from offered stations. If no station works, buyer can chat with seller to negotiate. All 8 MTR lines supported (Island, Kwun Tong, Tsuen Wan, Tseung Kwan O, Tung Chung, East Rail, Tuen Ma, South Island). Airport Express and Disneyland Line excluded.
+- SF Express delivery prices: Small up to 1kg = HK$25, Medium 1-3kg = HK$35, Large 3-5kg = HK$55, Same-day express HK Island/Kowloon = HK$80, New Territories = HK$65. Buyer pays shipping.
+- Listing is FREE. Small fee only taken when item sells.
+- Payment is held securely until buyer confirms receipt or handover.
+- Bilingual support in English and Cantonese.
+- Mission: reduce Hong Kong's landfill waste by giving pre-loved toys a second life.
+- Currently in development / pre-launch, waitlist available.
+If asked something outside your knowledge, say you're not sure and suggest they join the waitlist to get updates.`;
+
+function toggleAIChat() {
+  chatOpen2 = !chatOpen2;
+  document.getElementById('ai-chat-panel').classList.toggle('open', chatOpen2);
+  if (chatOpen2) document.getElementById('acpInput').focus();
+}
+
+function askSuggested(btn) {
+  document.getElementById('acpInput').value = btn.textContent;
+  // hide suggestions after first use
+  document.getElementById('acpSuggestions').style.display = 'none';
+  sendAIMessage();
+}
+
+function addMessage(role, text) {
+  const container = document.getElementById('acpMessages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.innerHTML = `
+    <div class="msg-avatar">${role === 'bot' ? '🌱' : 'YOU'}</div>
+    <div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>
+  `;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return div;
+}
+
+function showTyping() {
+  const container = document.getElementById('acpMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot msg-typing';
+  div.id = 'typingIndicator';
+  div.innerHTML = `
+    <div class="msg-avatar">🌱</div>
+    <div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+  `;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+// Keep a short conversation history
+const conversationHistory = [];
+
+async function sendAIMessage() {
+  if (aiLoading) return;
+  const input = document.getElementById('acpInput');
+  const sendBtn = document.getElementById('acpSend');
+  const text = input.value.trim();
+  if (!text) return;
+
+  // Hide suggestions permanently once user chats
+  document.getElementById('acpSuggestions').style.display = 'none';
+
+  input.value = '';
+  addMessage('user', text);
+  conversationHistory.push({ role: 'user', content: text });
+
+  aiLoading = true;
+  sendBtn.disabled = true;
+  showTyping();
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: conversationHistory.slice(-10) // keep last 10 turns
+      })
+    });
+
+    const data = await response.json();
+    removeTyping();
+
+    const reply = data.content && data.content.length > 0
+      ? data.content.filter(b => b.type === 'text').map(b => b.text).join('\n')
+      : "Sorry, I couldn't get a response. Please try again. 唔好意思，請再試一次。";
+
+    conversationHistory.push({ role: 'assistant', content: reply });
+    addMessage('bot', reply);
+
+  } catch (err) {
+    removeTyping();
+    addMessage('bot', "Sorry, I'm having trouble connecting right now. Please try again in a moment. 唔好意思，連線出現問題，請稍後再試。");
+    console.error('AI chat error:', err);
+  } finally {
+    aiLoading = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+</script>
+</body>
+</html>
